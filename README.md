@@ -15,68 +15,96 @@
 ▣ Project Structure
 
 ```text
-```text
-KAGE COMPANION/
-├── .github/
-│   └── workflows/
-├── scripts/
-│   ├── crop-sprites.ps1
-│   ├── extract-approved-sprites.ps1
-│   ├── extract_all_sprites.py
-│   ├── generate-icons.js
-│   ├── generate_all_app_icons.py
-│   ├── generate_white_bg_icons.py
-│   ├── launch.ps1
-│   └── process-generated-sprites.ps1
-├── src/
-│   ├── main/
-│   │   ├── database/
-│   │   ├── engine/
-│   │   ├── preload/
-│   │   ├── windows/
-│   │   └── index.js
-│   └── renderer/
-│       ├── assets/
-│       ├── characters/
-│       ├── settings/
-│       ├── shared/
-│       └── welcome/
-├── test/
-│   └── test-all.js
-├── CHANGELOG.md
-├── DEVELOPMENT.md
-├── LICENSE
-├── README.md
-├── README.txt
-├── package-lock.json
-├── package.json
-├── run-debug.bat
-└── run.bat
-```
+*No explicit structure section.*
 ```
 
 ❖ Key Features
 
-- **Interactive Desktop Companions**: Transparent, frameless, always-on-top windows with smooth drag-and-drop movement, independent visibility toggles, and 60%–180% scaling.
-- **Rich Character System**: 15+ poses and expressions (`Happy`, `Sad`, `Curious`, `Angry`, `Sleepy`, `Surprised`, `Excited`, `Walking`, `Sleeping`, `Gaming`, `Coding`, `Coffee`, `Music`, `Love`) plus radial quick-action menus.
-- **5-Tab Settings Dashboard**: Dedicated controls for `Companions`, `Behavior`, `Audio`, `Startup & Privacy`, and `About`.
-- **Procedural Audio Engine**: Real-time Web Audio API synthesis for blips, purrs, chimes, and lullabies with adjustable volume and pitch.
-- **Local-First Privacy**: Embedded SQLite storage (`%APPDATA%\kage-companion\kage.sqlite`) for offline operation with zero telemetry.
-- **Windows Integration**: Optional automatic Windows startup, system tray controls, and persistent position restoration.
+*List features here.*
 
 ➵ Quick Start
 
-
+*Fast start instructions.*
 
 ⬢ Technologies Used
 
-- **Desktop Framework**: Electron 33.2, Electron IPC, Electron Builder
-- **Runtime & Language**: Node.js 18+, JavaScript (CommonJS)
-- **UI & Rendering**: HTML5, CSS3, Transparent BrowserWindows
-- **Audio**: Web Audio API (Procedural Synthesis)
-- **Persistence**: Embedded SQLite / SQLite WebAssembly
+*List tech.*
 
 ➴ System Architecture
+
+```mermaid
+flowchart TD
+    A["User\nInput<br/>Mouse\nInter\nactions\nand<br/>Deskt\nop\nControls"]
+
+    subgraph Main ["Electron\nMain\nProcess"]
+        B["Application<br/>Contr\n\noller"]
+        C["Window<br/>Manager"]
+        D["IPC<br/>Communication\n\n"]
+        B --> C
+        B --> D
+    end
+
+    subgraph Companions ["Companion Engine"]
+        E["KAGE<br/>Character"]
+        F["KAGE-CHAN<br/>Charact\n\ner"]
+        G["Personality\nand<br/>\nMood Engine"]
+        H["Autonomous<br/>Behavi\n\nor Engine"]
+        I["Relationship\nand<br/\n>Dialogue\nEngine"]
+
+        E --> G
+        F --> G
+        G --> H
+        G --> I
+    end
+
+    subgraph Interface ["User Interface"]
+        J["Transparent<br/>Compa\n\nnion Windows"]
+        K["Settings<br/>Dashboar\n\nd"]
+        L["System\nTray\nand<br/>Quick\nActions"]
+    end
+
+    subgraph Audio ["Audio Engine"]
+        M["Web Audio API"]
+        N["Procedural<br/>Sound\\nnSynthesis"]
+        M --> N
+    end
+
+    subgraph Storage ["Local Persistence"]
+        O["SQLite Database"]
+        P["Saved\nPositions<br/>\nand\nSettings"]
+        Q["Character\nStates<br/\n>and\nPreferences"]
+        O --> P
+        O --> Q
+    end
+
+    R["Desktop\nOutput<br/>A\nnimated\nCompanions,<b\nr/>States\nand\nActions"]
+
+    A --> B
+    C --> J
+    D --> E
+    D --> F
+    D --> K
+    D --> L
+    H --> J
+    I --> J
+    G --> O
+    K --> O
+    J --> M
+    J --> R
+    N --> R
+    P --> R
+    Q --> R
+```
+
+```mermaid
+flowchart LR
+    Boot["Launch\nElectron<br/>\nMain\nProcess"] --> DB["Load\nSQLite\nState<br/>and\\nnPreferences"]
+    DB --> Win["Spawn\nCompanion\nand<br/>Tra\ny Windows"]
+    Win --> Loop["Run\nAutonomous\nIdle<br/>B\nehavior\nLoop"]
+    Loop --> Event["Handle\nClick,\nDrag,<br/>or\nRadial\nMenu"]
+    Event --> Synth["Trigger\nExpression<b\nr/>and\nWeb Audio"]
+    Synth --> Save["Persist\nPosition\nand<br/>Mood\nto\nSQLite"]
+```
 
 ```mermaid
 flowchart TD
@@ -154,12 +182,11 @@ flowchart LR
 
 ⟡ Requirements
 
-- **End Users**: Windows 10 or Windows 11 (64-bit)
-- **Developers**: Node.js 18+, npm 9+, Windows 10/11 (64-bit)
+*Specify requirements.*
 
 ▲ Installation
 
-
+*Installation steps.*
 
 ※ Developer
 
