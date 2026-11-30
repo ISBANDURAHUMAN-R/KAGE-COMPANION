@@ -38,37 +38,38 @@ Built with Electron, JavaScript, and embedded SQLite, the application features t
 
 Both companions stay above ordinary desktop applications, respond to mouse interactions, and accompany your everyday desktop activities.
 
-## ▣ Project Structure
+## ➴ System Architecture
 
-```text
-src/
-├── main/
-│   ├── database/
-│   │   └── db.js
-│   ├── engine/
-│   │   ├── dialogueDatabase.js
-│   │   ├── personalityEngine.js
-│   │   ├── relationshipEngine.js
-│   │   └── autonomousEngine.js
-│   ├── preload/
-│   │   ├── companionPreload.js
-│   │   └── settingsPreload.js
-│   ├── windows/
-│   │   ├── companionWindow.js
-│   │   ├── settingsWindow.js
-│   │   └── welcomeWindow.js
-│   └── index.js
-└── renderer/
-    ├── assets/
-    │   └── icons/
-    ├── characters/
-    │   ├── kage/
-    │   └── kage-chan/
-    ├── settings/
-    ├── welcome/
-    └── shared/
-        ├── audio/
-        └── styles/
+```mermaid
+flowchart TB
+    A["Electron Main Process"]
+    
+    A --> B["Window Manager"]
+    A --> C["IPC Communication"]
+    A --> D["Local Database"]
+
+    B --> E["KAGE Companion Window"]
+    B --> F["KAGE-CHAN Companion Window"]
+    B --> G["Settings Dashboard"]
+
+    C --> H["Companion Engine"]
+    H --> I["Personality Engine"]
+    H --> J["Mood & Relationship Engine"]
+    H --> K["Autonomous Behaviour"]
+    H --> L["Dialogue System"]
+
+    E --> M["Character Renderer"]
+    F --> M
+
+    G --> N["Settings & Preferences"]
+    N --> D
+
+    H --> D
+    D --> O["SQLite Storage"]
+    O --> P["Positions, Settings & Character States"]
+
+    H --> Q["Audio Engine"]
+    Q --> R["Web Audio API"]
 ```
 
 ## ❖ Key Features
