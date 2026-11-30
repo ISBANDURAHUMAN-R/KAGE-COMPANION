@@ -1,65 +1,101 @@
-# KAGE COMPANION — Desktop Companions
-
-<p align="center">
-  <img width="2172" height="724" alt="image" src="https://github.com/user-attachments/assets/ca54ed4e-4a36-483d-aa2f-6e7ae0150ffd" />
-</p>
-
-<p align="center">
-  <strong>KAGE & KAGE-CHAN</strong><br>
-  Interactive Desktop Companions for Windows 10 and Windows 11
-</p>
-
-<p align="center">
-  <a href="#"><img src="https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-ff1a2b.svg" alt="Platform"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-white.svg" alt="License"></a>
-  <a href="#"><img src="https://img.shields.io/badge/Electron-33.2-black.svg" alt="Electron"></a>
-  <a href="#"><img src="https://img.shields.io/badge/Database-Embedded%20SQLite-red.svg" alt="Database"></a>
-  <a href="#"><img src="https://img.shields.io/badge/Privacy-Offline-success.svg" alt="Privacy"></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/ISBANDURAHUMAN-R/KAGE-COMPANION/releases/download/v1.0.0/KAGE-COMPANION-Setup-1.0.0.exe"><img src="https://img.shields.io/badge/Download-Windows%20Installer%20(.exe)-ff1a2b?style=for-the-badge&logo=windows&logoColor=white" alt="Download Windows Installer"></a>
-  <a href="https://github.com/ISBANDURAHUMAN-R/KAGE-COMPANION/releases/download/v1.0.0/KAGE-COMPANION-Portable-x64.zip"><img src="https://img.shields.io/badge/Download-Portable%20(.zip)-222222?style=for-the-badge&logo=windows&logoColor=white" alt="Download Portable ZIP"></a>
-  <a href="https://github.com/ISBANDURAHUMAN-R/KAGE-COMPANION/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Release-v1.0.0-bloodred?style=for-the-badge" alt="Release v1.0.0"></a>
-</p>
-
-
-
----
-
 ## About the Project
 
-KAGE COMPANION is an independently developed desktop application that brings two interactive chibi characters directly onto your Windows desktop.
+<p align="center">
 
-Built with Electron, JavaScript, and embedded SQLite, the application features transparent companion windows, expressive character states, autonomous animations, interactive controls, and persistent desktop positioning.
+<img src="https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-ff1a2b.svg" alt="Platform">   <img src="https://img.shields.io/badge/Electron-33.2-black.svg" alt="Electron">   <img src="https://img.shields.io/badge/Database-Embedded%20SQLite-red.svg" alt="Database">   <img src="https://img.shields.io/badge/Privacy-Offline-success.svg" alt="Privacy">   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-white.svg" alt="License: MIT"></a>
 
-### Meet the Companions
+**Download / Release**
 
-- **KAGE — The Shadow Pet:** A mischievous shadow creature with glowing blood-red eyes, small horns, and a swishing tail. Curious, playful, lazy, and expressive.
-- **KAGE-CHAN — The Chibi Companion:** An anime-inspired companion with long dark hair, crimson highlights, and gothic attire. Caring, supportive, teasing, and slightly tsundere.
+[Windows Installer](dist/KAGE-COMPANION-Setup-1.0.0.exe) | [Windows Installer](dist/KAGE-COMPANION-Setup-x64.exe) | [Windows Installer](dist/win-unpacked/KAGE COMPANION.exe) | [Windows Installer](dist/win-unpacked/resources/elevate.exe) | [Portable ZIP](dist/KAGE COMPANION-1.0.0-win.zip) | [Portable ZIP](dist/KAGE-COMPANION-Portable-x64.zip)
 
-Both companions stay above ordinary desktop applications, respond to mouse interactions, and accompany your everyday desktop activities.
+✴︎ About
 
-## System Architecture
+*Provide a concise project description.*
+
+▣ Project Structure
+
+```text
+```text
+KAGE COMPANION/
+├── .github/
+│   └── workflows/
+├── scripts/
+│   ├── crop-sprites.ps1
+│   ├── extract-approved-sprites.ps1
+│   ├── extract_all_sprites.py
+│   ├── generate-icons.js
+│   ├── generate_all_app_icons.py
+│   ├── generate_white_bg_icons.py
+│   ├── launch.ps1
+│   └── process-generated-sprites.ps1
+├── src/
+│   ├── main/
+│   │   ├── database/
+│   │   ├── engine/
+│   │   ├── preload/
+│   │   ├── windows/
+│   │   └── index.js
+│   └── renderer/
+│       ├── assets/
+│       ├── characters/
+│       ├── settings/
+│       ├── shared/
+│       └── welcome/
+├── test/
+│   └── test-all.js
+├── CHANGELOG.md
+├── DEVELOPMENT.md
+├── LICENSE
+├── README.md
+├── README.txt
+├── package-lock.json
+├── package.json
+├── run-debug.bat
+└── run.bat
+```
+```
+
+❖ Key Features
+
+- **Interactive Desktop Companions**: Transparent, frameless, always-on-top windows with smooth drag-and-drop movement, independent visibility toggles, and 60%–180% scaling.
+- **Rich Character System**: 15+ poses and expressions (`Happy`, `Sad`, `Curious`, `Angry`, `Sleepy`, `Surprised`, `Excited`, `Walking`, `Sleeping`, `Gaming`, `Coding`, `Coffee`, `Music`, `Love`) plus radial quick-action menus.
+- **5-Tab Settings Dashboard**: Dedicated controls for `Companions`, `Behavior`, `Audio`, `Startup & Privacy`, and `About`.
+- **Procedural Audio Engine**: Real-time Web Audio API synthesis for blips, purrs, chimes, and lullabies with adjustable volume and pitch.
+- **Local-First Privacy**: Embedded SQLite storage (`%APPDATA%\kage-companion\kage.sqlite`) for offline operation with zero telemetry.
+- **Windows Integration**: Optional automatic Windows startup, system tray controls, and persistent position restoration.
+
+➵ Quick Start
+
+
+
+⬢ Technologies Used
+
+- **Desktop Framework**: Electron 33.2, Electron IPC, Electron Builder
+- **Runtime & Language**: Node.js 18+, JavaScript (CommonJS)
+- **UI & Rendering**: HTML5, CSS3, Transparent BrowserWindows
+- **Audio**: Web Audio API (Procedural Synthesis)
+- **Persistence**: Embedded SQLite / SQLite WebAssembly
+
+➴ System Architecture
 
 ```mermaid
 flowchart TD
-    A(["&nbsp;&nbsp;&nbsp; USER INPUT &nbsp;&nbsp;&nbsp;<br/>&nbsp; Mouse Interactions &nbsp;<br/>&nbsp; &amp; Desktop Controls &nbsp;"])
+    A["User Input<br/>Mouse\nInteractions\nand<br/>Desktop\nControls"]
 
-    subgraph Main ["&nbsp; ELECTRON MAIN PROCESS &nbsp;"]
-        B["&nbsp; Application &nbsp;<br/>&nbsp; Controller &nbsp;"]
-        C["&nbsp; Window &nbsp;<br/>&nbsp; Manager &nbsp;"]
-        D["&nbsp; IPC &nbsp;<br/>&nbsp; Communication &nbsp;"]
+    subgraph Main ["Electron Main\nProcess"]
+        B["Application<br/>Contr\noller"]
+        C["Window<br/>Manager"]
+        D["IPC<br/>Communication\n"]
         B --> C
         B --> D
     end
 
-    subgraph Companions ["&nbsp; DESKTOP COMPANION ENGINE &nbsp;"]
-        E["&nbsp; KAGE &nbsp;<br/>&nbsp; Character &nbsp;"]
-        F["&nbsp; KAGE-CHAN &nbsp;<br/>&nbsp; Character &nbsp;"]
-        G["&nbsp; Personality &amp; &nbsp;<br/>&nbsp; Mood Engine &nbsp;"]
-        H["&nbsp; Autonomous &nbsp;<br/>&nbsp; Behavior Engine &nbsp;"]
-        I["&nbsp; Relationship &amp; &nbsp;<br/>&nbsp; Dialogue Engine &nbsp;"]
+    subgraph Companions ["Companion Engine"]
+        E["KAGE<br/>Character"]
+        F["KAGE-CHAN<br/>Charact\ner"]
+        G["Personality\nand<br/>Mood Engine"]
+        H["Autonomous<br/>Behavi\nor Engine"]
+        I["Relationship\nand<br/>Dialogue\nEngine"]
 
         E --> G
         F --> G
@@ -67,27 +103,27 @@ flowchart TD
         G --> I
     end
 
-    subgraph Interface ["&nbsp; USER INTERFACE &nbsp;"]
-        J["&nbsp; Transparent &nbsp;<br/>&nbsp; Companion Windows &nbsp;"]
-        K["&nbsp; Settings &nbsp;<br/>&nbsp; Dashboard &nbsp;"]
-        L["&nbsp; System Tray &amp; &nbsp;<br/>&nbsp; Quick Actions &nbsp;"]
+    subgraph Interface ["User Interface"]
+        J["Transparent<br/>Compa\nnion Windows"]
+        K["Settings<br/>Dashboar\nd"]
+        L["System Tray\nand<br/>Quick Actions"]
     end
 
-    subgraph Audio ["&nbsp; AUDIO ENGINE &nbsp;"]
-        M["&nbsp; Web Audio API &nbsp;"]
-        N["&nbsp; Procedural &nbsp;<br/>&nbsp; Sound Synthesis &nbsp;"]
+    subgraph Audio ["Audio Engine"]
+        M["Web Audio API"]
+        N["Procedural<br/>Sound\nSynthesis"]
         M --> N
     end
 
-    subgraph Storage ["&nbsp; LOCAL PERSISTENCE &nbsp;"]
-        O["&nbsp; SQLite Database &nbsp;"]
-        P["&nbsp; Saved Positions &nbsp;<br/>&nbsp; &amp; Settings &nbsp;"]
-        Q["&nbsp; Character States &nbsp;<br/>&nbsp; &amp; Preferences &nbsp;"]
+    subgraph Storage ["Local Persistence"]
+        O["SQLite Database"]
+        P["Saved\nPositions<br/>and\nSettings"]
+        Q["Character\nStates<br/>and\nPreferences"]
         O --> P
         O --> Q
     end
 
-    R(["&nbsp;&nbsp;&nbsp; OUTPUT &nbsp;&nbsp;&nbsp;<br/>&nbsp; Animated Companions &nbsp;<br/>&nbsp; Expressive States &nbsp;<br/>&nbsp; Interactive Actions &nbsp;"])
+    R["Desktop\nOutput<br/>Animated\nCompanions,<br/>States\nand Actions"]
 
     A --> B
     C --> J
@@ -106,163 +142,159 @@ flowchart TD
     Q --> R
 ```
 
-## Key Features
-
-### Interactive Desktop Companions
-
-- Transparent and frameless companion windows.
-- Always-on-top desktop positioning.
-- Smooth drag-and-drop movement.
-- Independent character visibility controls.
-- Persistent companion positions.
-- Adjustable scaling from 60% to 180%.
-
-### Character System
-
-- 15+ character poses and expressions.
-- Multiple states, including Happy, Sad, Curious, Angry, Sleepy, Surprised, Excited, Walking, Sleeping, Gaming, Coding, Coffee, Music, and Love.
-- Interactive radial menus with Pet, Play, Sleep, Settings, and Close actions.
-- Autonomous idle animations.
-- Silent companion experience without intrusive notifications or unwanted chatter.
-
-### Settings Dashboard
-
-The application includes five settings tabs:
-
-| Tab | Description |
-|---|---|
-| Companions | Character previews, visibility, scaling, and position reset |
-| Behavior | Animation intervals, responsiveness, and silent mode |
-| Audio | Master volume, procedural audio, and pitch controls |
-| Startup & Privacy | Windows startup, database information, data folder, and memory reset |
-| About | Application version, companion information, hotkeys, and license |
-
-### Procedural Audio
-
-- Real-time sound synthesis using the Web Audio API.
-- Gentle blips, warm purrs, cheerful chimes, and lullabies.
-- Adjustable master volume and pitch.
-- Procedural sounds without requiring external audio files.
-
-### Local-First Privacy
-
-- Embedded SQLite database.
-- Local application data storage.
-- Designed for offline operation.
-- No telemetry or tracking.
-
-### Windows Integration
-
-- Optional automatic Windows startup.
-- Background execution.
-- Restores previously saved companion positions.
-
-## Mouse & Desktop Controls
-
-| Action | Control | Result |
-|---|---|---|
-| Move Companion | Click and drag | Repositions the character |
-| Cycle Expression | Left-click | Changes character expression |
-| Open Companion Menu | Companion interaction | Displays quick actions |
-| Open Settings | Right-click companion | Opens settings dashboard |
-| Open Settings | Double-click tray icon | Opens settings dashboard |
-| Reset Positions | Tray menu → Reset Positions | Restores default positions |
-
-## Technologies Used
-
-- Electron 33.2
-- JavaScript
-- Node.js
-- HTML5 and CSS3
-- SQLite / SQLite WebAssembly
-- Web Audio API
-- Electron IPC
-- npm
-
-## Requirements
-
-**For End Users**
-- Windows 10 or Windows 11 (64-bit).
-- No development tools required for packaged releases.
-
-**For Developers**
-- Node.js 18 or higher.
-- npm 9 or higher.
-- Windows 10 or Windows 11 (64-bit).
-
-## Installation & Execution
-
-### Option A: Portable Version
-
-1. Download [**KAGE-COMPANION-Portable-x64.zip**](https://github.com/ISBANDURAHUMAN-R/KAGE-COMPANION/releases/download/v1.0.0/KAGE-COMPANION-Portable-x64.zip).
-2. Extract the archive.
-3. Open the extracted directory.
-4. Run `KAGE COMPANION.exe`.
-5. The desktop companions will appear.
-
-### Option B: Windows Installer
-
-1. Download [**KAGE-COMPANION-Setup-1.0.0.exe**](https://github.com/ISBANDURAHUMAN-R/KAGE-COMPANION/releases/download/v1.0.0/KAGE-COMPANION-Setup-1.0.0.exe).
-2. Run the installer.
-3. Follow the installation instructions.
-4. Select **Launch KAGE COMPANION** to start the application.
-
-
-## Project Structure
-
-```text
-src/
-├── main/
-│   ├── database/
-│   │   └── db.js
-│   ├── engine/
-│   │   ├── dialogueDatabase.js
-│   │   ├── personalityEngine.js
-│   │   ├── relationshipEngine.js
-│   │   └── autonomousEngine.js
-│   ├── preload/
-│   │   ├── companionPreload.js
-│   │   └── settingsPreload.js
-│   ├── windows/
-│   │   ├── companionWindow.js
-│   │   ├── settingsWindow.js
-│   │   └── welcomeWindow.js
-│   └── index.js
-└── renderer/
-    ├── assets/
-    │   └── icons/
-    ├── characters/
-    │   ├── kage/
-    │   └── kage-chan/
-    ├── settings/
-    ├── welcome/
-    └── shared/
-        ├── audio/
-        └── styles/
+```mermaid
+flowchart LR
+    Boot["Launch\nElectron<br/>Main\nProcess"] --> DB["Load SQLite\nState<br/>and\nPreferences"]
+    DB --> Win["Spawn Companion\nand<br/>Tray Windows"]
+    Win --> Loop["Run Autonomous\nIdle<br/>Behavior\nLoop"]
+    Loop --> Event["Handle Click,\nDrag,<br/>or Radial\nMenu"]
+    Event --> Synth["Trigger\nExpression<br/>and\nWeb Audio"]
+    Synth --> Save["Persist Position\nand<br/>Mood to\nSQLite"]
 ```
 
-## Privacy & Data Storage
+⟡ Requirements
 
-KAGE COMPANION uses local storage to maintain supported application data.
+- **End Users**: Windows 10 or Windows 11 (64-bit)
+- **Developers**: Node.js 18+, npm 9+, Windows 10/11 (64-bit)
 
-**Database Location:**
+▲ Installation
 
-```text
-%APPDATA%\kage-companion\kage.sqlite
+
+
+※ Developer
+
+**Isbandu Rahuman R.**
+
+## About The Project
+
+**KAGE COMPANION** is an independently developed Windows desktop application that brings two interactive chibi companions—**KAGE (The Shadow Pet)** and **KAGE-CHAN (The Chibi Companion)**—directly onto your desktop. Built with Electron, JavaScript, and embedded SQLite, it features transparent always-on-top windows, expressive character states, autonomous idle behaviors, procedural Web Audio synthesis, and persistent local positioning without telemetry or internet requirements.
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A["User Input<br/>Mouse Interactions and<br/>Desktop Controls"]
+
+    subgraph Main ["Electron Main Process"]
+        B["Application<br/>Controller"]
+        C["Window<br/>Manager"]
+        D["IPC<br/>Communication"]
+        B --> C
+        B --> D
+    end
+
+    subgraph Companions ["Companion Engine"]
+        E["KAGE<br/>Character"]
+        F["KAGE-CHAN<br/>Character"]
+        G["Personality and<br/>Mood Engine"]
+        H["Autonomous<br/>Behavior Engine"]
+        I["Relationship and<br/>Dialogue Engine"]
+
+        E --> G
+        F --> G
+        G --> H
+        G --> I
+    end
+
+    subgraph Interface ["User Interface"]
+        J["Transparent<br/>Companion Windows"]
+        K["Settings<br/>Dashboard"]
+        L["System Tray and<br/>Quick Actions"]
+    end
+
+    subgraph Audio ["Audio Engine"]
+        M["Web Audio API"]
+        N["Procedural<br/>Sound Synthesis"]
+        M --> N
+    end
+
+    subgraph Storage ["Local Persistence"]
+        O["SQLite Database"]
+        P["Saved Positions<br/>and Settings"]
+        Q["Character States<br/>and Preferences"]
+        O --> P
+        O --> Q
+    end
+
+    R["Desktop Output<br/>Animated Companions,<br/>States and Actions"]
+
+    A --> B
+    C --> J
+    D --> E
+    D --> F
+    D --> K
+    D --> L
+    H --> J
+    I --> J
+    G --> O
+    K --> O
+    J --> M
+    J --> R
+    N --> R
+    P --> R
+    Q --> R
 ```
 
-Character settings, saved positions, and other supported application data are stored locally. The application is designed to function without an internet connection.
+## Workflow / Execution Flow
 
-## Developer
+```mermaid
+flowchart LR
+    Boot["Launch Electron<br/>Main Process"] --> DB["Load SQLite State<br/>and Preferences"]
+    DB --> Win["Spawn Companion and<br/>Tray Windows"]
+    Win --> Loop["Run Autonomous Idle<br/>Behavior Loop"]
+    Loop --> Event["Handle Click, Drag,<br/>or Radial Menu"]
+    Event --> Synth["Trigger Expression<br/>and Web Audio"]
+    Synth --> Save["Persist Position and<br/>Mood to SQLite"]
+```
 
-**Created, Developed & Owned by Isbandu Rahuman R**
+## End-User Release
 
-GitHub: [ISBANDURAHUMAN-R](https://github.com/ISBANDURAHUMAN-R)
+Download either the [**Windows Installer (.exe)**](https://github.com/ISBANDURAHUMAN-R/KAGE-COMPANION/releases/download/v1.0.0/KAGE-COMPANION-Setup-1.0.0.exe) or [**Portable Archive (.zip)**](https://github.com/ISBANDURAHUMAN-R/KAGE-COMPANION/releases/download/v1.0.0/KAGE-COMPANION-Portable-x64.zip) from the [v1.0.0 Release](https://github.com/ISBANDURAHUMAN-R/KAGE-COMPANION/releases/tag/v1.0.0).
 
-KAGE COMPANION is an independently developed personal desktop companion application.
+## Developer Setup
+
+```bash
+git clone https://github.com/ISBANDURAHUMAN-R/KAGE-COMPANION.git
+cd "KAGE COMPANION"
+npm install
+```
+
+## Usage
+
+Run the application in development mode:
+```bash
+npm start
+```
+Or launch via `run.bat` / `run-debug.bat` on Windows.
+
+**Desktop Controls:**
+- **Left-click**: Cycle character expression
+- **Click & drag**: Reposition companion
+- **Right-click / Double-click tray**: Open Settings Dashboard
+
+## Testing
+
+Run the automated test suite:
+```bash
+npm test
+```
+
+## Future Improvements
+
+- Additional seasonal outfits, expressions, and interactive mini-games.
+- Custom sprite pack import support from the Settings Dashboard.
+- Multi-monitor workspace snapping and edge-perching animations.
+
+## Contribution
+
+Contributions are welcome. Please fork the repository, create a feature branch, ensure `npm test` passes, and submit a pull request.
 
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
 
-Copyright © Isbandu Rahuman R.
+## Developer / Credits
+
+Developer: Isbandu Rahuman R.  
+GitHub: [ISBANDURAHUMAN-R](https://github.com/ISBANDURAHUMAN-R)
+
