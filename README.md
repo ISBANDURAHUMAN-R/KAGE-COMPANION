@@ -175,7 +175,7 @@ The application includes five settings tabs:
 3. Follow the installation instructions.
 4. Select **Launch KAGE COMPANION** to start the application.
 
-## Privacy & Data Storage
+## ◉ Privacy & Data Storage
 
 KAGE COMPANION uses local storage to maintain supported application data.
 
