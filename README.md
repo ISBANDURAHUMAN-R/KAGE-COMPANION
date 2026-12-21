@@ -1,191 +1,215 @@
-# ◈ KAGE COMPANION — Desktop Companions
+# ◈ KAGE COMPANION — Mobile Edition
 
 <p align="center">
-  <img width="2172" height="724" alt="KAGE COMPANION Banner" src="https://github.com/user-attachments/assets/ca54ed4e-4a36-483d-aa2f-6e7ae0150ffd" />
+  <img width="2172" alt="KAGE COMPANION Mobile Banner" src="YOUR_MOBILE_BANNER_URL" />
 </p>
 
 <p align="center">
   <strong>KAGE & KAGE-CHAN</strong><br>
-  Interactive Desktop Companions for Windows 10 and Windows 11
+  Interactive Mobile Companions for Android
 </p>
 
 <p align="center">
-  <a href="#"><img src="https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-ff1a2b.svg" alt="Platform"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-white.svg" alt="License"></a>
-  <a href="#"><img src="https://img.shields.io/badge/Electron-33.2-black.svg" alt="Electron"></a>
-  <a href="#"><img src="https://img.shields.io/badge/Database-Embedded%20SQLite-red.svg" alt="Database"></a>
-  <a href="#"><img src="https://img.shields.io/badge/Privacy-Offline-success.svg" alt="Privacy"></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/ISBANDURAHUMAN-R/KAGE-COMPANION/releases/download/v1.0.0/KAGE-COMPANION-Setup-1.0.0.exe"><img src="https://img.shields.io/badge/Download-Windows%20Installer%20(.exe)-ff1a2b?style=for-the-badge&logo=windows&logoColor=white" alt="Download Windows Installer"></a>
-  <a href="https://github.com/ISBANDURAHUMAN-R/KAGE-COMPANION/releases/download/v1.0.0/KAGE-COMPANION-Portable-x64.zip"><img src="https://img.shields.io/badge/Download-Portable%20(.zip)-222222?style=for-the-badge&logo=windows&logoColor=white" alt="Download Portable ZIP"></a>
-  <a href="https://github.com/ISBANDURAHUMAN-R/KAGE-COMPANION/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Release-v1.0.0-bloodred?style=for-the-badge" alt="Release v1.0.0"></a>
+  <img src="https://img.shields.io/badge/Platform-Android-3DDC84.svg" alt="Platform">
+  <img src="https://img.shields.io/badge/Database-Local%20Storage-red.svg" alt="Database">
+  <img src="https://img.shields.io/badge/Privacy-Offline-success.svg" alt="Privacy">
+  <img src="https://img.shields.io/badge/Status-In%20Development-ff1a2b.svg" alt="Status">
 </p>
 
 ---
 
 ## ✴︎ About
 
-KAGE COMPANION is an independently developed desktop application that brings two interactive chibi characters directly onto your Windows desktop.
+KAGE COMPANION Mobile is an independently developed Android application that brings two interactive characters to your smartphone.
 
-Built with Electron, JavaScript, and embedded SQLite, the application features transparent companion windows, expressive character states, autonomous animations, interactive controls, and persistent desktop positioning.
+Designed as a dedicated mobile application, it transforms the original desktop companion experience into a touch-friendly mobile environment with expressive character animations, interactive activities, autonomous behaviours, and persistent companion data.
+
+The mobile edition shares the existing KAGE and KAGE-CHAN character assets and core companion concepts while introducing a completely redesigned interface and mobile-specific functionality.
 
 ### Meet the Companions
 
 - **KAGE — The Shadow Pet:** A mischievous shadow creature with glowing blood-red eyes, small horns, and a swishing tail. Curious, playful, lazy, and expressive.
 - **KAGE-CHAN — The Chibi Companion:** An anime-inspired companion with long dark hair, crimson highlights, and gothic attire. Caring, supportive, teasing, and slightly tsundere.
 
-Both companions stay above ordinary desktop applications, respond to mouse interactions, and accompany your everyday desktop activities.
+Both companions provide interactive experiences through animations, touch interactions, character reactions, and personalized behaviours.
 
 ## ➴ System Architecture
 
 ```mermaid
 flowchart TB
-    A["Electron Main Process"]
-    
-    A --> B["Window Manager"]
-    A --> C["IPC Communication"]
-    A --> D["Local Database"]
+    A["KAGE COMPANION Mobile"]
 
-    B --> E["KAGE Companion Window"]
-    B --> F["KAGE-CHAN Companion Window"]
-    B --> G["Settings Dashboard"]
+    A --> B["Mobile Interface"]
+    A --> C["Companion Engine"]
+    A --> D["Local Data Layer"]
+    A --> E["Audio Engine"]
 
-    C --> H["Companion Engine"]
-    H --> I["Personality Engine"]
-    H --> J["Mood & Relationship Engine"]
-    H --> K["Autonomous Behaviour"]
-    H --> L["Dialogue System"]
+    B --> F["KAGE Companion"]
+    B --> G["KAGE-CHAN Companion"]
+    B --> H["Settings Dashboard"]
 
-    E --> M["Character Renderer"]
-    F --> M
+    C --> I["Character Renderer"]
+    C --> J["Personality Engine"]
+    C --> K["Mood & Relationship Engine"]
+    C --> L["Autonomous Behaviour"]
+    C --> M["Dialogue System"]
 
-    G --> N["Settings & Preferences"]
-    N --> D
+    I --> N["Character Assets & Animations"]
 
-    H --> D
-    D --> O["SQLite Storage"]
-    O --> P["Positions, Settings & Character States"]
+    H --> O["User Preferences"]
+    O --> D
 
-    H --> Q["Audio Engine"]
-    Q --> R["Web Audio API"]
+    C --> D
+    D --> P["Local Database"]
+    E --> Q["Procedural Audio"]
 ```
 
 ## ❖ Key Features
 
-### Interactive Desktop Companions
+### Interactive Mobile Companions
 
-- Transparent and frameless companion windows.
-- Always-on-top desktop positioning.
-- Smooth drag-and-drop movement.
-- Independent character visibility controls.
-- Persistent companion positions.
-- Adjustable scaling from 60% to 180%.
+- Dedicated mobile companion interface.
+- Touch-based character interactions.
+- Smooth character animations.
+- Independent companion selection.
+- Responsive mobile layouts.
+- Adjustable character scaling.
+- Persistent companion preferences.
+- Support for different screen sizes.
 
 ### Character System
 
-- 15+ character poses and expressions.
-- Multiple states, including Happy, Sad, Curious, Angry, Sleepy, Surprised, Excited, Walking, Sleeping, Gaming, Coding, Coffee, Music, and Love.
-- Interactive radial menus with Pet, Play, Sleep, Settings, and Close actions.
+- Existing KAGE and KAGE-CHAN character assets.
+- Multiple character poses and expressions.
+- Happy, Sad, Curious, Angry, Sleepy, Surprised, Excited, Walking, Sleeping, Gaming, Coding, Coffee, Music, and Love states.
+- Character-specific personalities.
 - Autonomous idle animations.
-- Silent companion experience without intrusive notifications or unwanted chatter.
+- Interactive character reactions.
 
-### Settings Dashboard
+### Companion Activities
 
-The application includes five settings tabs:
+- Pet and play interactions.
+- Character-specific activities.
+- Interactive companion menus.
+- Mood progression.
+- Relationship progression.
+- Contextual character reactions.
+- Interactive dialogue system.
+- Sleep and wake interactions.
 
-| Tab | Description |
+### Mobile Settings Dashboard
+
+The application includes dedicated settings sections:
+
+| Section | Description |
 |---|---|
-| Companions | Character previews, visibility, scaling, and position reset |
-| Behavior | Animation intervals, responsiveness, and silent mode |
-| Audio | Master volume, procedural audio, and pitch controls |
-| Startup & Privacy | Windows startup, database information, data folder, and memory reset |
-| About | Application version, companion information, hotkeys, and license |
+| Companions | Character selection, previews, and visibility |
+| Behavior | Animation intervals and autonomous behaviour |
+| Audio | Master volume and procedural audio controls |
+| Appearance | Character scaling and interface preferences |
+| Data & Privacy | Local storage and data management |
+| About | Application information, version, and credits |
 
 ### Procedural Audio
 
-- Real-time sound synthesis using the Web Audio API.
+- Real-time sound generation.
 - Gentle blips, warm purrs, cheerful chimes, and lullabies.
-- Adjustable master volume and pitch.
+- Character interaction sound effects.
+- Adjustable master volume.
+- Independent audio preferences.
 - Procedural sounds without requiring external audio files.
 
 ### Local-First Privacy
 
-- Embedded SQLite database.
 - Local application data storage.
+- Persistent companion preferences.
 - Designed for offline operation.
+- No mandatory account registration.
 - No telemetry or tracking.
+- User-controlled data management.
 
-### Windows Integration
+### Android Integration
 
-- Optional automatic Windows startup.
-- Background execution.
-- Restores previously saved companion positions.
+- Android-native interaction experience.
+- Touch-friendly navigation.
+- Adaptive layouts.
+- Android lifecycle support.
+- Optional background functionality where supported.
+- Device-compatible rendering and animations.
 
-## Mouse & Desktop Controls
+## Mobile Controls
 
 | Action | Control | Result |
 |---|---|---|
-| Move Companion | Click and drag | Repositions the character |
-| Cycle Expression | Left-click | Changes character expression |
-| Open Companion Menu | Companion interaction | Displays quick actions |
-| Open Settings | Right-click companion | Opens settings dashboard |
-| Open Settings | Double-click tray icon | Opens settings dashboard |
-| Reset Positions | Tray menu → Reset Positions | Restores default positions |
+| Interact | Tap companion | Triggers character response |
+| Pet | Pet interaction | Character reacts |
+| Open Menu | Tap menu control | Displays companion actions |
+| Play | Select Play | Starts companion activities |
+| Sleep | Select Sleep | Activates sleeping state |
+| Wake Up | Tap sleeping companion | Restores active state |
+| Switch Companion | Character selection | Changes active companion |
+| Open Settings | Settings icon | Opens settings dashboard |
 
 ## ⬢ Technologies Used
 
-- Electron 33.2
-- JavaScript
-- Node.js
-- HTML5 and CSS3
-- SQLite / SQLite WebAssembly
-- Web Audio API
-- Electron IPC
-- npm
+- Android SDK
+- Mobile application framework
+- JavaScript / TypeScript (where applicable)
+- Local database
+- Native Android APIs
+- Animation and rendering systems
+- Audio processing APIs
 
 ## ⟡ Requirements
 
 **For End Users**
 
-- Windows 10 or Windows 11 (64-bit).
-- No development tools required for packaged releases.
+- Android smartphone.
+- Compatible Android OS version.
+- Available storage for installation and application data.
 
 **For Developers**
 
-- Node.js 18 or higher.
-- npm 9 or higher.
-- Windows 10 or Windows 11 (64-bit).
+- Android development environment.
+- Android SDK and build tools.
+- Required project dependencies.
+- Access to existing KAGE COMPANION character assets.
 
 ## ▲ Installation
 
-### Option A: Portable Version
+### Android APK
 
-1. Download [KAGE-COMPANION-Portable-x64.zip](https://github.com/ISBANDURAHUMAN-R/KAGE-COMPANION/releases/download/v1.0.0/KAGE-COMPANION-Portable-x64.zip).
-2. Extract the archive.
-3. Open the extracted directory.
-4. Run `KAGE COMPANION.exe`.
-5. The desktop companions will appear.
+1. Download the latest APK from the Releases section.
+2. Open the downloaded APK.
+3. Allow installation from the relevant source if requested.
+4. Complete the installation.
+5. Launch KAGE COMPANION.
+6. Select your companion and start interacting.
 
-### Option B: Windows Installer
-
-1. Download [KAGE-COMPANION-Setup-1.0.0.exe](https://github.com/ISBANDURAHUMAN-R/KAGE-COMPANION/releases/download/v1.0.0/KAGE-COMPANION-Setup-1.0.0.exe).
-2. Run the installer.
-3. Follow the installation instructions.
-4. Select **Launch KAGE COMPANION** to start the application.
+*Installation packages will be available after the first stable release.*
 
 ## ◉ Privacy & Data Storage
 
-KAGE COMPANION uses local storage to maintain supported application data.
+KAGE COMPANION Mobile uses local application storage to maintain supported companion information and user preferences.
 
-**Database Location:**
+**Locally stored information may include:**
 
-```text
-%APPDATA%\kage-companion\kage.sqlite
-```
+- Character settings.
+- Companion preferences.
+- Mood and relationship progress.
+- Audio preferences.
+- Application configuration.
 
-Character settings, saved positions, and other supported application data are stored locally. The application is designed to function without an internet connection.
+The application is designed to operate without requiring a permanent internet connection.
+
+## ※ Desktop & Mobile Editions
+
+| Edition | Platform | Experience |
+|---|---|---|
+| Desktop Edition | Windows 10 / 11 | Interactive desktop companions |
+| Mobile Edition | Android | Interactive mobile companions |
+
+Both editions share the same character identities and companion concepts while providing platform-specific experiences.
 
 ## ※ Developer
 
@@ -193,5 +217,4 @@ Character settings, saved positions, and other supported application data are st
 
 GitHub: [ISBANDURAHUMAN-R](https://github.com/ISBANDURAHUMAN-R)
 
-KAGE COMPANION is an independently developed personal desktop companion application.
-
+KAGE COMPANION is an independently developed personal companion application.
